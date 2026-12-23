@@ -12,13 +12,13 @@ Subagent JSON is returned to the orchestrator and captured there. All outputs mu
 
 ## Gemini
 
-The agy model is always `gemini-3.8-flash-medium`, independent of EFFORT. The high variant took up to 271s on a 25KB payload, too close to the timeout. Gemini 3.1 Pro is no longer offered by agy; confirm the selected ID appears in `agy models` during preflight. The configured adapter supplies the payload through the final `--print` argument. Verify that this installation supports these variants and flags; this reference does not assert that every Gemini CLI has this interface.
+The agy model is `gemini-helium`, and EFFORT passes straight through `--effort`. Gemini 4 Carbon is not suitable here: at medium effort it did not finish a 21KB document within the 300s timeout. Google retires models without notice, so confirm during preflight that `agy models` lists `gemini-helium-$EFFORT`. The configured adapter supplies the payload through the final `--print` argument. Verify that this installation supports these variants and flags; this reference does not assert that every Gemini CLI has this interface.
 
 ```bash
-GEMINI_MODEL=gemini-3.8-flash-medium
+GEMINI_MODEL=gemini-helium
 "$TIMEOUT_BIN" "${T}s" env NO_BROWSER=1 TERM=xterm-256color \
   ~/.local/bin/agy --sandbox --output-format json --json-schema "$SCHEMA" \
-  --model "$GEMINI_MODEL" --print "$(cat "$PAYLOAD_FILE")" \
+  --model "$GEMINI_MODEL" --effort "$EFFORT" --print "$(cat "$PAYLOAD_FILE")" \
   > "$ROUND_DIR/gemini.raw.json" 2> "$ROUND_DIR/gemini.stderr"
 GEMINI_EXIT=$?
 jq '.structured_output' "$ROUND_DIR/gemini.raw.json" > "$ROUND_DIR/gemini.json"
