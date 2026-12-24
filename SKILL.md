@@ -1,6 +1,7 @@
 ---
 name: triple-critic-loop
 description: "Review and improve a design document or document set with three independent critics, an evidence-based LLM judge, bounded edits, and independent verification. Use for iterative multi-model document review; returns ranked findings, verified changes, and unresolved decisions."
+argument-hint: "DOCUMENT_PATH=/absolute/path [CONTEXT_PATHS=...] [LOOPS=3] [EFFORT=low|medium|high] [JUDGE_MODEL=opus] [APPLY_MODEL=sonnet] [VERIFY_MODEL=sonnet] [STATE_DIR=...]"
 metadata:
   version: "2.0"
 ---
@@ -91,4 +92,4 @@ Report STATE_DIR, outcome and cause, model/fallback provenance, ranked remaining
 
 ## Validation tools
 
-Use `python3 scripts/validate_artifact.py SCHEMA ARTIFACT` to validate each JSON artifact (requires `jsonschema`; see `requirements-dev.txt`). Schema validation is necessary but does not establish evidence truth, file coverage, judgment completeness, dependency order, or successful resolution; the explicit checks above remain required. Run `python3 -m unittest discover -s tests -v` after changing the contracts.
+Use `uv run scripts/validate_artifact.py SCHEMA ARTIFACT` to validate each JSON artifact. The script declares its `jsonschema` dependency inline, so `uv` installs it on first run; plain `python3` fails unless `jsonschema` is already installed. Schema validation is necessary but does not establish evidence truth, file coverage, judgment completeness, dependency order, or successful resolution; the explicit checks above remain required. Run `uv run --no-project --with jsonschema python -m unittest discover -s tests -v` after changing the contracts.

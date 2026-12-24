@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["jsonschema>=4,<5"]
+# ///
 """Validate one critic, judge, or verifier artifact, including local policy invariants.
 
 Source truth, cross-artifact coverage, and filesystem checks belong to the

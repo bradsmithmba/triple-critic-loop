@@ -63,7 +63,7 @@ If upgrading an existing clone, update its files and link the new `triple-critic
 - The existing `~/.local/bin/agy` Gemini adapter with schema output. It uses `gemini-helium` at the configured `EFFORT`. Preflight installed support; the adapter is not interchangeable with arbitrary Gemini CLIs.
 - Codex CLI with authentication, stdin input, read-only execution, and schema output. It uses the configured default model and selected critic effort.
 - Bash, `jq`, and GNU `timeout` or `gtimeout` for the external adapters.
-- Python 3 and `jsonschema` for the artifact validation helper. Install `requirements-dev.txt` into your chosen virtual environment for development validation.
+- `uv` for the artifact validation helper. The script declares its `jsonschema` dependency inline, so `uv run` installs it on first use.
 
 Targets and reference documents are sent to external providers. As in v1, do not use the skill on credentials, PII, or data governed by residency requirements. State retains snapshots, findings, and diagnostics. Keep it private and copy it to durable storage if needed; temporary directories can be removed by the operating system.
 
@@ -78,15 +78,13 @@ The state protocol is in [references/state.md](references/state.md). It is an or
 ## Development checks
 
 ```bash
-python3 -m venv /tmp/triple-critic-dev
-/tmp/triple-critic-dev/bin/pip install -r requirements-dev.txt
-/tmp/triple-critic-dev/bin/python -m unittest discover -s tests -v
+uv run --no-project --with jsonschema python -m unittest discover -s tests -v
 ```
 
 Validate an individual artifact:
 
 ```bash
-python3 scripts/validate_artifact.py judgment.schema.json /absolute/path/to/judgment.json
+uv run scripts/validate_artifact.py judgment.schema.json /absolute/path/to/judgment.json
 ```
 
 Offline tests exercise clean reviews, singleton approval, reversal boundaries, provenance uniqueness, dependencies, acceptance criteria, and verification evidence. They do not establish live model quality or adapter availability. Before tuning judge prompts or model choices, compare recorded reviews on seeded defects and clean controls, inspecting unnecessary edits and missed defects.
